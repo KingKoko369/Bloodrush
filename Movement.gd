@@ -21,7 +21,7 @@ var safe:= []
 var checkpoint:= false
 var respawn:=[Vector3(0,0,0),Vector3(0,0,0),100,0]
 var fall := 0.0
-@onready var health:=$Camera/Health
+@onready var health:=find_child("Health", true, true)
 
 func shrink(size:float):
 	var collider:CollisionShape3D = $CollisionShape3D

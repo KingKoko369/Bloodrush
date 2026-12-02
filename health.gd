@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 
 @export_group("Health")
 @export_range(0,100,1,"or_greater") var health:= 100.0
@@ -8,21 +8,37 @@ extends CanvasLayer
 @onready var label: Label = $Label
 @onready var bar: TextureProgressBar = $TextureProgressBar
 @onready var death: ColorRect = $Death
-@onready var player: CharacterBody3D = get_parent().get_parent()
+@onready var player: CharacterBody3D = TreeSearch.parent(self,3)
+@onready var states = player.state
+var shake: float = 0
 var timer = 1
 var wasshown := false
+@onready var bleed_mult:Dictionary = {
+	states.idle: 1,
+	states.slide: 1.5,
+	states.crouch: 0.75,
+	states.sprint: 2
+}
 
 func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	if get_parent().current:
+	position.x = randf_range(-shake,shake)
+	position.y = 608 + randf_range(-shake,shake)
+	shake *= 0.8
+	if shake > 0.1:
+		$Damaged.show()
+	else:
+		$Damaged.hide()
+	var modifier = bleed_mult.get(player.current_state)
+	if TreeSearch.parent(self,2).current:
 		show()
 	else:
 		hide()
 	var checkpoint: bool = player.checkpoint
-	if health > max_health and not checkpoint:
-		health -= ceil((health-max_health)*(overheal_decay/100.0))
+	if health > max_health:
+		modifier *= 2
 	if health <= 0:
 		death.show()
 		label.hide()
@@ -34,5 +50,5 @@ func _process(delta: float) -> void:
 		label.set("text",str(int(health*10)/10.0)+"/"+str(int(max_health)))
 		bar.set("value",health)
 		if not checkpoint:
-			health -= delta
+			health -= delta * modifier
 		Engine.time_scale = min(0.5+(health/max_health*2),1)

@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://eoua23l64hwy"]
 
 [ext_resource type="Script" uid="uid://225q471hl5qw" path="res://camera.gd" id="1_u5kg4"]
-[ext_resource type="PackedScene" uid="uid://cm13dbrw02dsh" path="res://health.tscn" id="2_diie0"]
+[ext_resource type="PackedScene" uid="uid://cm13dbrw02dsh" path="res://hud.tscn" id="2_diie0"]
+[ext_resource type="PackedScene" uid="uid://dbcb1j0e6glhw" path="res://arm.tscn" id="3_qqjab"]
 
 [node name="Camera" type="Camera3D" unique_id=1777531537]
 current = true
 script = ExtResource("1_u5kg4")
 
-[node name="Health" parent="." unique_id=1729495892 instance=ExtResource("2_diie0")]
+[node name="HUD" parent="." unique_id=1729495892 instance=ExtResource("2_diie0")]
+
+[node name="Arm" parent="." unique_id=1858759342 instance=ExtResource("3_qqjab")]
+transform = Transform3D(-3.961597e-08, -0.9063079, -0.42261833, 1, -4.3711392e-08, 0, -1.8473232e-08, -0.42261833, 0.9063079, 0.35, -0.25, 0)

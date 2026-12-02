@@ -1,31 +1,42 @@
 [gd_scene format=3 uid="uid://cm13dbrw02dsh"]
 
 [ext_resource type="Script" uid="uid://btkx0nt3kwxjh" path="res://health.gd" id="1_ledv5"]
-[ext_resource type="Texture2D" uid="uid://dq6pb0fenwbwy" path="res://Textures/blood/bloodback.svg" id="2_m5lkp"]
+[ext_resource type="Texture2D" uid="uid://yxxjpbdi8kke" path="res://Textures/blood/bloodback.svg" id="2_m5lkp"]
 [ext_resource type="Texture2D" uid="uid://cbhvvq88uglt7" path="res://Textures/blood/bloodtop.svg" id="3_p77em"]
 [ext_resource type="Texture2D" uid="uid://d3yxyspnsyesi" path="res://Textures/blood/blood.svg" id="4_m5lkp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_wtiye"]
 font_size = 32
 
-[node name="Health" type="CanvasLayer" unique_id=1291778390]
-script = ExtResource("1_ledv5")
+[node name="HUD" type="CanvasLayer" unique_id=1291778390]
 
-[node name="Label" type="Label" parent="." unique_id=1078569100]
+[node name="Health" type="Control" parent="." unique_id=2010686826]
+layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 88.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+script = ExtResource("1_ledv5")
+
+[node name="Label" type="Label" parent="Health" unique_id=1078569100]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
 offset_top = -45.0
-offset_right = 219.0
+offset_right = 231.0
 grow_vertical = 0
 text = "100/100"
 label_settings = SubResource("LabelSettings_wtiye")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Death" type="ColorRect" parent="." unique_id=1430923946]
+[node name="Death" type="ColorRect" parent="Health" unique_id=1430923946]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,7 +44,18 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.39215687)
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=66469282]
+[node name="Damaged" type="ColorRect" parent="Health" unique_id=11951388]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.39215687)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Health" unique_id=66469282]
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

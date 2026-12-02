@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dbcb1j0e6glhw"]
+
+[ext_resource type="PackedScene" uid="uid://u46oenmq8hhd" path="res://Weapons/knife.tscn" id="1_m8ymp"]
+[ext_resource type="Script" uid="uid://cqjnowquo6375" path="res://arm.gd" id="1_wbqlu"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s02i6"]
+top_radius = 0.1
+bottom_radius = 0.25
+height = 1.5
+
+[node name="Arm" type="Node3D" unique_id=1858759342]
+script = ExtResource("1_wbqlu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=76018641]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.375, 0)
+mesh = SubResource("CylinderMesh_s02i6")
+
+[node name="Knife" parent="." unique_id=1458774473 groups=["weapons"] instance=ExtResource("1_m8ymp")]
+transform = Transform3D(1.311341e-07, 6.556706e-08, 1.5, -1.4999993, 6.556706e-08, 1.3113417e-07, -6.556704e-08, -1.4999996, 6.556708e-08, 0, 0.7159758, -0.08260139)
