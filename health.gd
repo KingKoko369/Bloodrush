@@ -5,7 +5,7 @@ extends Control
 @export_range(0,100,1,"or_greater") var max_health:= 100.0
 @export_group("Overheal")
 @export_range(0,100,1,"suffix:%","prefer_slider") var overheal_decay:= 10
-@onready var label: Label = $Label
+@onready var label: Label = $TextureProgressBar/Label
 @onready var bar: TextureProgressBar = $TextureProgressBar
 @onready var death: ColorRect = $Death
 @onready var player: CharacterBody3D = TreeSearch.parent(self,3)
@@ -24,8 +24,8 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	position.x = randf_range(-shake,shake)
-	position.y = 608 + randf_range(-shake,shake)
+	$TextureProgressBar.position.x = randf_range(-shake,shake)
+	$TextureProgressBar.position.y = randf_range(-shake,shake)
 	shake *= 0.8
 	if shake > 0.1:
 		$Damaged.show()
