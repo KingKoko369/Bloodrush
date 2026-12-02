@@ -10,6 +10,7 @@ extends Control
 @onready var death: ColorRect = $Death
 @onready var player: CharacterBody3D = TreeSearch.parent(self,3)
 @onready var states = player.state
+@onready var hp_pos = $TextureProgressBar.position
 var shake: float = 0
 var timer = 1
 var wasshown := false
@@ -24,8 +25,7 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	$TextureProgressBar.position.x = randf_range(-shake,shake)
-	$TextureProgressBar.position.y = randf_range(-shake,shake)
+	$TextureProgressBar.position = hp_pos + Vector2(randf_range(-shake,shake),randf_range(-shake,shake))
 	shake *= 0.8
 	if shake > 0.1:
 		$Damaged.show()

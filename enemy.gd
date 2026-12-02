@@ -6,6 +6,7 @@ extends CharacterBody3D
 @export_group("Movement")
 @export_range(0,100,1,"suffix:%","prefer_slider") var friction:= 75.0
 @export var base_speed:= 5.0
+@onready var home:= self.position
 var target_name: String = "Player"
 var target: Node3D
 var attack_cd: float = 0
@@ -22,16 +23,21 @@ func _process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if target:
-		look_at(target.global_position)
+		if target.checkpoint == true:
+			look_at(home)
+		else:
+			look_at(target.global_position)
 		rotation.x = 0
 		var distance = global_position.distance_to(target.global_position)
+		print(distance)
+		var input_dir: Vector2
 		if distance > advance_dist:
-			var input_dir:=Vector2(0,-1)
+			input_dir=Vector2(0,-1)
 		elif distance < back_dist:
-			var input_dir:=Vector2(0,1)
+			input_dir=Vector2(0,1)
 		else:
-			var input_dir:=Vector2(0,0)
-		var direction = (transform.basis * Vector3(0, 0, -1)).normalized()
+			input_dir=Vector2(0,0)
+		var direction = (transform.basis * Vector3(input_dir.x,0,input_dir.y)).normalized()
 		velocity.x *= (100-friction)/100
 		velocity.z *= (100-friction)/100
 		velocity.x += direction.x * speed
@@ -39,7 +45,7 @@ func _process(delta: float) -> void:
 	if attack_cd <= 0:
 		if player_in_range:
 			target.health.health -= 10
-			target.health.shake = 10
+			target.health.shake = 50
 			attack_cd = 1
 	else:
 		attack_cd -= delta
