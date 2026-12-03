@@ -33,11 +33,12 @@ func knife_attack() -> void:
 
 
 func _on_area_3d_body_shape_entered(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
-	print(body)
-	if body.is_in_group("enemies"):
-		print("Enemy:", body)
-		if body.is_in_group("bosses"):
-			pass
-		else:
-			print("stabbed ", body)
-			body.health = 0
+	if is_attacking and weapon == self.find_child("Knife",false):
+		#print(body)
+		if body.is_in_group("enemies"):
+			#print("Enemy:", body)
+			if body.is_in_group("bosses"):
+				pass
+			else:
+				#print("stabbed ", body)
+				body.health = 0

@@ -44,6 +44,9 @@ func _process(delta: float) -> void:
 		label.hide()
 		player.set("dead",true)
 		Engine.time_scale = max(Engine.time_scale,1)
+		shake = 10
+		$TextureProgressBar/Label.hide()
+		$TextureProgressBar/Label.scale = Vector2(randf_range(0.8,1.5),randf_range(0.8,1.5))
 	else:
 		death.hide()
 		label.show()

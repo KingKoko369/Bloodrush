@@ -37,7 +37,8 @@ func _process(delta: float) -> void:
 			look_at(home)
 			var distance = global_position.distance_to(home)
 			#print(distance)
-			if distance < 5:
+			rotation.y += randf_range(-1,1)
+			if distance < 1:
 				input_dir=Vector2(0,0)
 			else:
 				input_dir=Vector2(0,-1)
