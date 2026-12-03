@@ -30,3 +30,14 @@ func knife_attack() -> void:
 	tween_pos.tween_property(self, "position", target_pos, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween_pos.tween_property(self, "position", start_pos, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween_pos.tween_callback(func():is_attacking = false)
+
+
+func _on_area_3d_body_shape_entered(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
+	print(body)
+	if body.is_in_group("enemies"):
+		print("Enemy:", body)
+		if body.is_in_group("bosses"):
+			pass
+		else:
+			print("stabbed ", body)
+			body.health = 0

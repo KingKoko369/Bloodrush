@@ -109,7 +109,7 @@ func _physics_process(delta: float) -> void:
 		shrink(1)
 	var direction:= Vector3(0,0,0)
 	if dead:
-		$Camera.set("current",false)
+		#$Camera.set("current",false)
 		velocity = Vector3(0,0,0)
 		shrink(0.25)
 		if Input.is_action_just_pressed("respawn"):

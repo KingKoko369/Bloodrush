@@ -8,6 +8,9 @@ top_radius = 0.1
 bottom_radius = 0.25
 height = 1.5
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wusw0"]
+size = Vector3(0.5, 1, 0.5)
+
 [node name="Arm" type="Node3D" unique_id=1858759342]
 script = ExtResource("1_wbqlu")
 
@@ -17,3 +20,11 @@ mesh = SubResource("CylinderMesh_s02i6")
 
 [node name="Knife" parent="." unique_id=1458774473 groups=["weapons"] instance=ExtResource("1_m8ymp")]
 transform = Transform3D(1.311341e-07, 6.556706e-08, 1.5, -1.4999993, 6.556706e-08, 1.3113417e-07, -6.556704e-08, -1.4999996, 6.556708e-08, 0, 0.7159758, -0.08260139)
+
+[node name="Area3D" type="Area3D" parent="Knife" unique_id=1296086953]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Knife/Area3D" unique_id=653882125]
+shape = SubResource("BoxShape3D_wusw0")
+
+[connection signal="body_shape_entered" from="Knife/Area3D" to="." method="_on_area_3d_body_shape_entered"]

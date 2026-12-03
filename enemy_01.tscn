@@ -14,10 +14,10 @@ material = SubResource("StandardMaterial3D_hdsgg")
 [sub_resource type="BoxShape3D" id="BoxShape3D_wusw0"]
 size = Vector3(1, 1.5, 1)
 
-[node name="Enemy_01" type="CharacterBody3D" unique_id=809433413]
+[node name="Enemy_01" type="CharacterBody3D" unique_id=809433413 groups=["enemies"]]
 script = ExtResource("1_pn1w2")
-back_dist = 7.5
-advance_dist = 10.0
+back_dist = 1.0
+advance_dist = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1488679015]
 shape = SubResource("CapsuleShape3D_g1nxj")
