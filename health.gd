@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		hide()
 	var checkpoint: bool = player.checkpoint
 	if health > max_health:
-		modifier *= health/max_health
+		modifier *= health/max_health * 10
 	if health <= 0:
 		death.show()
 		label.hide()
@@ -48,6 +48,7 @@ func _process(delta: float) -> void:
 		$TextureProgressBar/Label.hide()
 		$TextureProgressBar/Label.scale = Vector2(randf_range(0.8,1.5),randf_range(0.8,1.5))
 	else:
+		player.set("dead",false)
 		death.hide()
 		label.show()
 		label.set("text",str(int(health*10)/10.0)+"/"+str(int(max_health)))

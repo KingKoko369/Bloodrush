@@ -70,14 +70,17 @@ func _process(delta: float) -> void:
 				var knockback_dir := (target.global_position - global_position)
 				knockback_dir.y = 0
 				knockback_dir = knockback_dir.normalized()
-				target.velocity += knockback_dir * knockback * 100
-				target.velocity.y += knockback * 4
+				target.velocity += knockback_dir * knockback * 10
+				target.velocity.y += knockback * 0.4
 				attack_cd = attack_cooldown
 			else:
 				attack_wu += delta
 	else:
 		attack_cd -= delta
 		attack_wu = 0
+	if position.y < -5:
+		position = home
+		health *= 0.9
 	if health <= 0:
 		#print("AAAAAAAAA")
 

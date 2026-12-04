@@ -38,7 +38,7 @@ func _on_area_3d_body_shape_entered(body_rid: RID, body: Node3D, body_shape_inde
 		if body.is_in_group("enemies"):
 			#print("Enemy:", body)
 			if body.is_in_group("bosses"):
-				pass
+				body.health -= 10
 			else:
 				#print("stabbed ", body)
 				body.health = 0

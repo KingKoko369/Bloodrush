@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bvggjl361pn4f" path="res://blood.tscn" id="5_d40t1"]
 [ext_resource type="PackedScene" uid="uid://cw6b3ekhptb1c" path="res://spawner.tscn" id="6_wb3hs"]
 [ext_resource type="PackedScene" uid="uid://bec5inl6idma5" path="res://enemy_01.tscn" id="7_wktut"]
+[ext_resource type="PackedScene" uid="uid://bhavngpxw3p23" path="res://boss_01.tscn" id="8_x68w5"]
 
 [node name="Demo Room" type="Node3D" unique_id=2013839125 groups=["Level"]]
 
@@ -32,10 +33,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.611387, -6.4434266)
 [node name="Spawner" parent="." unique_id=663224697 instance=ExtResource("6_wb3hs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.552536, 0.72697115, 0)
 radius = 5
-enemies = Array[PackedScene]([])
+enemies = Array[PackedScene]([ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut")])
 
 [node name="Spawner" parent="Spawner" unique_id=1834884278 instance=ExtResource("6_wb3hs")]
-enemies = Array[PackedScene]([ExtResource("4_d40t1")])
-
-[node name="Enemy_01" parent="." unique_id=809433413 instance=ExtResource("7_wktut")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1872487, 1.7967196, 0)
+enemies = Array[PackedScene]([ExtResource("8_x68w5")])

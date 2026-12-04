@@ -16,7 +16,7 @@ func spawn() -> void:
 				var enemy_inst := enemy.instantiate()
 				add_sibling(enemy_inst)
 				spawned.append(enemy_inst)
-				enemy_inst.global_position = global_position
+				enemy_inst.global_position = global_position + Vector3(randf_range(-1,1),0,randf_range(-1,1))
 
 func _ready() -> void:
 	if radius <= 0:
