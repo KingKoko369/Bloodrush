@@ -32,7 +32,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.611387, -6.4434266)
 
 [node name="Spawner" parent="." unique_id=663224697 instance=ExtResource("6_wb3hs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.552536, 0.72697115, 0)
-radius = 5
+radius = 10
 enemies = Array[PackedScene]([ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut")])
 
 [node name="Spawner" parent="Spawner" unique_id=1834884278 instance=ExtResource("6_wb3hs")]

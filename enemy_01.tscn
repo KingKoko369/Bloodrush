@@ -16,6 +16,7 @@ size = Vector3(1, 1.5, 1)
 
 [node name="Enemy_01" type="CharacterBody3D" unique_id=809433413 groups=["enemies"]]
 script = ExtResource("1_pn1w2")
+knockback = 50.0
 back_dist = 1.0
 advance_dist = 1.0
 
