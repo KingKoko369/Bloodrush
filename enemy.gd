@@ -4,7 +4,6 @@ extends CharacterBody3D
 @export var health: float = 10
 @export var damage: float = 5
 @export var drops: Array[PackedScene] = [preload("res://blood.tscn"),preload("res://blood.tscn"),preload("res://blood.tscn")]
-@export var hit_drop: PackedScene = preload("res://blood.tscn")
 @export var knockback: float = 1
 @export var attack_cooldown: float = 1
 @export var attack_windup: float = 0.1
@@ -15,21 +14,17 @@ extends CharacterBody3D
 @export_range(0,100,1,"suffix:%","prefer_slider") var friction:= 75.0
 @export var base_speed:= 5.0
 @export var jump_velocity:= 5.0
+@onready var home:= self.position
 var target_name: String = "Player"
 var target: Node3D
 var attack_cd: float = 0
 var attack_wu: float = 0
 var player_in_range: bool = false
-var stun : float = 0
-
-func find_level():
-	var level: Node = self
-	while level != null and not level.is_in_group("Level"):
-		level = level.get_parent()
-	return level
 
 func _ready() -> void:
-	target = find_level()
+	target = self
+	while not target.is_in_group("Level"):
+		target = target.get_parent()
 	target = target.find_child(target_name)
 
 func _process(delta: float) -> void:
@@ -39,23 +34,19 @@ func _process(delta: float) -> void:
 	if target:
 		var input_dir: Vector2
 		if target.checkpoint == true:
-			var parent:Node3D = get_parent()
-			look_at(parent.global_position)
-			var distance = global_position.distance_to(parent.global_position)
+			look_at(home)
+			var distance = global_position.distance_to(home)
 			#print(distance)
-			rotation.y += randf_range(-0.01,0.01)
+			rotation.y += randf_range(-1,1)
 			if distance < 1:
 				input_dir=Vector2(0,0)
 			else:
 				input_dir=Vector2(0,-1)
 		else:
-			var dir_to_target := target.global_position - global_position
-			var target_angle := atan2(-dir_to_target.x, -dir_to_target.z)
-			rotation.y = lerp_angle(rotation.y, target_angle, 0.1)
-			rotation.y += randf_range(-0.01, 0.01)
+			var target_basis := global_transform.looking_at(target.global_position, Vector3.UP).basis
+			global_basis = global_basis.slerp(target_basis, 0.1)
 			var distance = PointEdit.align(global_position).distance_to(PointEdit.align(target.global_position))
 			#print(distance)
-			rotation.y += randf_range(-0.01,0.01)
 			if distance > advance_dist:
 				input_dir=Vector2(0,-1)
 			elif distance < back_dist:
@@ -72,7 +63,7 @@ func _process(delta: float) -> void:
 		velocity.x += direction.x * speed
 		velocity.z += direction.z * speed 
 	if attack_cd <= 0:
-		if player_in_range and not target.checkpoint and not stun:
+		if player_in_range and not target.checkpoint:
 			if attack_wu > attack_windup:
 				target.health.health -= damage
 				target.health.shake = 5*damage
@@ -88,13 +79,15 @@ func _process(delta: float) -> void:
 		attack_cd -= delta
 		attack_wu = 0
 	if position.y < -5:
-		var parent:Node3D = get_parent()
-		position = parent.global_position
+		position = home
 		health *= 0.9
 	if health <= 0:
 		#print("AAAAAAAAA")
 
-		var level = find_level()
+		var level: Node = self
+		while level != null and not level.is_in_group("Level"):
+			level = level.get_parent()
+
 		if level != null:
 			for drop in drops:
 				var drop_node := drop.instantiate()
@@ -107,10 +100,7 @@ func _process(delta: float) -> void:
 					drop_node.velocity = spread
 
 		queue_free()
-	if stun:
-		stun = max(stun-delta,0)
-	else:
-		move_and_slide()
+	move_and_slide()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
@@ -121,9 +111,3 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		player_in_range = false
-
-
-func _on_area_3d_2_body_entered(body: Node3D) -> void:
-	if body.is_in_group("player"):
-		if body.current_state == body.state.slide:
-			stun = 10

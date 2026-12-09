@@ -6,7 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://33tqqck8et8v" path="res://checkpoint.tscn" id="4_d40t1"]
 [ext_resource type="PackedScene" uid="uid://bvggjl361pn4f" path="res://blood.tscn" id="5_d40t1"]
 [ext_resource type="PackedScene" uid="uid://cw6b3ekhptb1c" path="res://spawner.tscn" id="6_wb3hs"]
+<<<<<<< HEAD
 [ext_resource type="PackedScene" uid="uid://bec5inl6idma5" path="res://enemy.tscn" id="7_wktut"]
+=======
+[ext_resource type="PackedScene" uid="uid://bec5inl6idma5" path="res://enemy_01.tscn" id="7_wktut"]
+[ext_resource type="PackedScene" uid="uid://bhavngpxw3p23" path="res://boss_01.tscn" id="8_x68w5"]
+>>>>>>> parent of db90a1b (Not a problem trust.)
 
 [node name="Demo Room" type="Node3D" unique_id=2013839125 groups=["Level"]]
 
@@ -21,7 +26,11 @@ size = Vector2(100, 100)
 tile = Vector2(50, 50)
 
 [node name="Player" parent="." unique_id=921330805 instance=ExtResource("3_7w2pl")]
+<<<<<<< HEAD
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0835624, 0)
+=======
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+>>>>>>> parent of db90a1b (Not a problem trust.)
 
 [node name="Checkpoint" parent="." unique_id=302520643 instance=ExtResource("4_d40t1")]
 
@@ -30,14 +39,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.611387, -6.4434266)
 
 [node name="Spawner" parent="." unique_id=663224697 instance=ExtResource("6_wb3hs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.552536, 0.72697115, 0)
-<<<<<<< Updated upstream
 radius = 10
 enemies = Array[PackedScene]([ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut"), ExtResource("7_wktut")])
-=======
-radius = 5
->>>>>>> Stashed changes
 
 [node name="Spawner" parent="Spawner" unique_id=1834884278 instance=ExtResource("6_wb3hs")]
+<<<<<<< HEAD
 
 [node name="Boss" parent="Spawner/Spawner" unique_id=930703934 groups=["bosses"] instance=ExtResource("7_wktut")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.6513667, 0)
@@ -274,3 +280,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.039341, 5.988464, 6.418144
 
 [node name="Enemy48" parent="Spawner" unique_id=1098273208 instance=ExtResource("7_wktut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.039341, 5.988464, 3.5121727)
+=======
+enemies = Array[PackedScene]([ExtResource("8_x68w5")])
+>>>>>>> parent of db90a1b (Not a problem trust.)

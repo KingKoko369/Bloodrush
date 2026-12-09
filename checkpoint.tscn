@@ -20,18 +20,15 @@ albedo_color = Color(1, 1, 0, 0.47058824)
 [sub_resource type="SphereMesh" id="SphereMesh_q25r3"]
 material = SubResource("StandardMaterial3D_r6hke")
 radius = 5.0
-height = 5.0
-is_hemisphere = true
+height = 10.0
 
 [node name="Checkpoint" type="StaticBody3D" unique_id=302520643]
 script = ExtResource("1_r6hke")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=80747157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_r6hke")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1158599180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_tnhlw")
 
 [node name="Checkpoint Zone" type="Area3D" parent="." unique_id=1503256146]

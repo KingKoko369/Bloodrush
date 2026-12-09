@@ -9,10 +9,10 @@ radius = 1.0
 radius = 1.0
 height = 2.0
 
-[node name="Spawner" type="Node3D" unique_id=1834884278 groups=["spawner"]]
+[node name="Spawner" type="Node3D" unique_id=1834884278]
 script = ExtResource("1_yp5lu")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1356407590 groups=["spawner"]]
+[node name="Area3D" type="Area3D" parent="." unique_id=1356407590]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=552970701]
 shape = SubResource("SphereShape3D_wusw0")
