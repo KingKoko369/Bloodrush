@@ -34,11 +34,16 @@ func knife_attack() -> void:
 
 func _on_area_3d_body_shape_entered(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
 	if is_attacking and weapon == self.find_child("Knife",false):
-		#print(body)
+		if body is not Node:
+			return
 		if body.is_in_group("enemies"):
 			#print("Enemy:", body)
 			if body.is_in_group("bosses"):
 				body.health -= 10
+				var drop: PackedScene = body.hit_drop
+				var dropnode:Node3D=drop.instantiate()
+				body.find_level().add_child(dropnode)
+				dropnode.global_position=body.global_position
 			else:
 				#print("stabbed ", body)
 				body.health = 0
