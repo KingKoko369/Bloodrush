@@ -5,7 +5,7 @@ extends CharacterBody3D
 @export var damage: float = 5
 @export var drops: Array[PackedScene] = [preload("res://blood.tscn"),preload("res://blood.tscn"),preload("res://blood.tscn")]
 @export var hit_drop: PackedScene = preload("res://blood.tscn")
-@export var knockback: Vector3 = Vector3(0,0,1)
+@export var knockback: Vector3 = Vector3(0,0.5,2.5)
 @export var attack_cooldown: float = 1
 @export var attack_windup: float = 0.1
 @export_group("Logic")
@@ -77,10 +77,9 @@ func _process(delta: float) -> void:
 				target.health.health -= damage
 				target.health.shake = 5*damage
 				var knockback_dir := (target.global_position - global_position)
-				knockback_dir.y = 0
+				knockback_dir.y = 1
 				knockback_dir = knockback_dir.normalized()
 				target.velocity += knockback_dir * knockback * 10
-				target.velocity.y += knockback * 0.4
 				attack_cd = attack_cooldown
 			else:
 				attack_wu += delta
