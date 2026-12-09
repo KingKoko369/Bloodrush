@@ -14,8 +14,8 @@ material = SubResource("StandardMaterial3D_hdsgg")
 [sub_resource type="BoxShape3D" id="BoxShape3D_wusw0"]
 size = Vector3(1, 1.5, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
-size = Vector3(1, 1000, 1)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0xm2m"]
+height = 1000.0
 
 [node name="Enemy" type="CharacterBody3D" unique_id=809433413 groups=["enemies"]]
 collision_mask = 3
@@ -40,7 +40,7 @@ shape = SubResource("BoxShape3D_wusw0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -500, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=924993845]
-shape = SubResource("BoxShape3D_4gyqm")
+shape = SubResource("CylinderShape3D_0xm2m")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

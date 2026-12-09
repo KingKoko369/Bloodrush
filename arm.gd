@@ -36,6 +36,8 @@ func _on_area_3d_body_shape_entered(body_rid: RID, body: Node3D, body_shape_inde
 	if is_attacking and weapon == self.find_child("Knife",false):
 		if body is not Node:
 			return
+		if find_parent("Player").jumps == 0:
+			find_parent("Player").jumps = 1
 		if body.is_in_group("enemies"):
 			#print("Enemy:", body)
 			if body.is_in_group("bosses"):

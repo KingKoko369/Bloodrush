@@ -53,6 +53,7 @@ func _process(delta: float) -> void:
 		label.show()
 		label.set("text",str(int(health*10)/10.0)+"/"+str(int(max_health)))
 		bar.set("value",health)
+		bar.set("max_value",max_health)
 		if not checkpoint:
 			health -= delta * modifier
 		Engine.time_scale = min(0.5+(health/max_health*2),1)

@@ -17,7 +17,7 @@ var speed: float = 0.0
 var dead:= false
 var current_state:= state.idle
 var jumps:= 0
-var safe:= []
+@onready var safe:= [[position,Vector2($Camera.rotation.x,rotation.y)]]
 var checkpoint:= false
 var respawn:=[Vector3(0,0,0),Vector3(0,0,0),100,0]
 var fall := 0.0
@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 			safe.pop_front()
 	else:
 		fall = velocity.y
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * up_direction
 		speed = speed/10
 		friction /= 20
 	if position.y < -5:

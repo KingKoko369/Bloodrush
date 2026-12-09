@@ -5,7 +5,7 @@ extends CharacterBody3D
 @export var damage: float = 5
 @export var drops: Array[PackedScene] = [preload("res://blood.tscn"),preload("res://blood.tscn"),preload("res://blood.tscn")]
 @export var hit_drop: PackedScene = preload("res://blood.tscn")
-@export var knockback: float = 1
+@export var knockback: Vector3 = Vector3(0,0,1)
 @export var attack_cooldown: float = 1
 @export var attack_windup: float = 0.1
 @export_group("Logic")
@@ -29,7 +29,7 @@ func find_level():
 	return level
 
 func _ready() -> void:
-	target = find_level()
+	target = find_level().get_parent()
 	target = target.find_child(target_name)
 
 func _process(delta: float) -> void:
