@@ -1,24 +1,24 @@
 extends Node3D
 
 @export var radius: int = 0
-@export var enemies: Array[PackedScene] = [null]
+var enemies: Array[Node] = []
 var done: bool = false
 var spawned: Array[Node] = []
 var has_spawned: bool = false
 
 func spawn() -> void:
-	if has_spawned == true:
+	if has_spawned or len(spawned) > 0:
 		return
-	has_spawned = true
-	$Area3D.queue_free()
 	for enemy in enemies:
-			if enemy is PackedScene:
-				var enemy_inst := enemy.instantiate()
-				add_sibling(enemy_inst)
-				spawned.append(enemy_inst)
-				enemy_inst.global_position = global_position + Vector3(randf_range(-1,1),0,randf_range(-1,1))
+		add_child(enemy)
+		spawned.append(enemy)
+	has_spawned = true
 
 func _ready() -> void:
+	for child in get_children():
+		if not child.is_in_group("spawner"):
+			enemies.append(child)
+			remove_child(child)
 	if radius <= 0:
 		$Area3D/CollisionShape3D.queue_free()
 	else:

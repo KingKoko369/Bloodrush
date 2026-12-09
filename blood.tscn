@@ -20,6 +20,8 @@ height = 0.25
 [sub_resource type="SphereShape3D" id="SphereShape3D_wusw0"]
 
 [node name="Blood" type="RigidBody3D" unique_id=2023389132]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_nad23")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=454234805]

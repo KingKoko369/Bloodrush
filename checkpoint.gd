@@ -53,5 +53,5 @@ func _update_texture() -> void:
 		if unique_mesh.has_method("set_radius"):
 			unique_mesh.set("radius", radius)
 		if unique_mesh.has_method("set_height"):
-			unique_mesh.set("height", radius*2)
+			unique_mesh.set("height", radius)
 		zone_mesh.mesh = unique_mesh
