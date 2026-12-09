@@ -9,7 +9,7 @@ bottom_radius = 0.25
 height = 1.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wusw0"]
-size = Vector3(0.5, 1, 0.5)
+size = Vector3(1, 2, 1)
 
 [node name="Arm" type="Node3D" unique_id=1858759342]
 script = ExtResource("1_wbqlu")
@@ -26,5 +26,6 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Knife/Area3D" unique_id=653882125]
 shape = SubResource("BoxShape3D_wusw0")
+disabled = true
 
 [connection signal="body_shape_entered" from="Knife/Area3D" to="." method="_on_area_3d_body_shape_entered"]

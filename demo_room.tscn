@@ -72,7 +72,6 @@ jump_velocity = 10.0
 
 [node name="Enemy" parent="Many Enemies Spawner/Boss Spawner/3 Boss Spawner/Big Boss Spawner" unique_id=1084045798 instance=ExtResource("7_wktut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.160612)
-drops = Array[PackedScene]([ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1")])
 
 [node name="Enemy2" parent="Many Enemies Spawner/Boss Spawner/3 Boss Spawner/Big Boss Spawner" unique_id=1593448679 instance=ExtResource("7_wktut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.0506067)
@@ -118,7 +117,6 @@ attack_windup = 2.0
 
 [node name="Enemy" parent="Many Enemies Spawner" unique_id=544912568 instance=ExtResource("7_wktut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.160612)
-drops = Array[PackedScene]([ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1")])
 
 [node name="Enemy2" parent="Many Enemies Spawner" unique_id=1134717291 instance=ExtResource("7_wktut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.0506067)

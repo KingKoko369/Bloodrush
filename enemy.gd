@@ -5,22 +5,23 @@ extends CharacterBody3D
 @export var damage: float = 5
 @export var drops: Array[PackedScene] = [preload("res://blood.tscn"),preload("res://blood.tscn"),preload("res://blood.tscn")]
 @export var hit_drop: PackedScene = preload("res://blood.tscn")
-@export var knockback: Vector3 = Vector3(0,0.5,2.5)
+@export var knockback: Vector3 = Vector3(0,0.25,2.5)
 @export var attack_cooldown: float = 1
 @export var attack_windup: float = 0.1
+@export var stun_time: float = 1
 @export_group("Logic")
-@export var back_dist: float
-@export var advance_dist: float
+@export var back_dist: float = 1
+@export var advance_dist: float = 1
 @export_group("Movement")
 @export_range(0,100,1,"suffix:%","prefer_slider") var friction:= 75.0
 @export var base_speed:= 5.0
 @export var jump_velocity:= 5.0
 var target_name: String = "Player"
 var target: Node3D
-var attack_cd: float = 0
-var attack_wu: float = 0
+var attack_cd: float = 1
+var attack_wu: float = 1
 var player_in_range: bool = false
-var stun : float = 0
+var stun : float = 0.25
 
 func find_level():
 	var level: Node = self
@@ -125,4 +126,4 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 func _on_area_3d_2_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		if body.current_state == body.state.slide:
-			stun = 10
+			stun = stun_time

@@ -20,6 +20,7 @@ func attack():
 
 func knife_attack() -> void:
 	is_attacking = true
+	$Knife/Area3D/CollisionShape3D.set("disabled",false)
 	var target_rot = start_rot + Vector3(0.2, -0.5, 0)
 	var target_pos = start_pos + Vector3(0, 0, -0.1)
 	rotation = start_rot + Vector3(0, 0.1, 0)
@@ -29,11 +30,12 @@ func knife_attack() -> void:
 	var tween_pos = create_tween()
 	tween_pos.tween_property(self, "position", target_pos, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween_pos.tween_property(self, "position", start_pos, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween_pos.tween_callback(func():$Knife/Area3D/CollisionShape3D.set("disabled",true))
 	tween_pos.tween_callback(func():is_attacking = false)
 
 
 func _on_area_3d_body_shape_entered(body_rid: RID, body: Node3D, body_shape_index: int, local_shape_index: int) -> void:
-	if is_attacking and weapon == self.find_child("Knife",false):
+	if weapon == self.find_child("Knife",false):
 		if body is not Node:
 			return
 		if find_parent("Player").jumps == 0:
