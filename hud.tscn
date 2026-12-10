@@ -19,6 +19,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ledv5")
+max_health = 1.0
+overheal_decay = 100
 
 [node name="Death" type="ColorRect" parent="Health" unique_id=1430923946]
 visible = false

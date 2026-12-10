@@ -99,7 +99,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9416618, -3.0506067)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.988464, -1.6557057)
 
 [node name="Boss" parent="Many Enemies Spawner/Boss Spawner/3 Boss Spawner/Big Boss Spawner" unique_id=531302365 groups=["bosses"] instance=ExtResource("7_wktut")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.879281, 8.307961, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -2.879281, 8.307961, 0)
 health = 100.0
 damage = 50.0
 drops = Array[PackedScene]([ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1"), ExtResource("5_d40t1")])

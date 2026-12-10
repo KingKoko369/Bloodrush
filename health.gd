@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		hide()
 	var checkpoint: bool = player.checkpoint
 	if health > max_health:
-		modifier *= health/max_health * 10
+		health -= health-max_health * overheal_decay * 0.01
 	if health <= 0:
 		death.show()
 		label.hide()
