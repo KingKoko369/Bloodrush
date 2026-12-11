@@ -5,6 +5,8 @@ extends Control
 @export_range(0,100,1,"or_greater") var max_health:= 100.0
 @export_group("Overheal")
 @export_range(0,100,1,"suffix:%","prefer_slider") var overheal_decay:= 10
+@export_group("Difficulty")
+@export var difficulty: float = 1
 @onready var label: Label = $TextureProgressBar/Label
 @onready var bar: TextureProgressBar = $TextureProgressBar
 @onready var death: ColorRect = $Death
@@ -31,7 +33,7 @@ func _process(delta: float) -> void:
 		$Damaged.show()
 	else:
 		$Damaged.hide()
-	var modifier = bleed_mult.get(player.current_state)
+	var modifier = bleed_mult.get(player.current_state) * difficulty
 	if TreeSearch.parent(self,2).current:
 		show()
 	else:
