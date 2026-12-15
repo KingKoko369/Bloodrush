@@ -4,5 +4,5 @@
 
 [node name="Knife" unique_id=1458774473 instance=ExtResource("1_vymjn")]
 
-[node name="knife2" parent="." index="0" unique_id=209916519]
+[node name="knife2" parent="." index="0" unique_id=2020555230]
 transform = Transform3D(23.605614, 0, 0, 0, -4.9889815e-07, 31.26266, 0, -4.1850605, -3.7267996e-06, 0, 0, 0)
